@@ -137,7 +137,13 @@ h2 { font-size: 4rem; font-weight: 700; white-space: nowrap; }
 .cases h3 { font-size: 2.4rem; font-weight: 400; white-space: nowrap; }
 .cases h3 strong { font-weight: 600; }
 .case__img { position: absolute; object-fit: cover; border-radius: 4rem; }
-.case-bazhane .case__img { left: 8rem; top: 22rem; width: 57.1rem; height: 42.8rem; }
+.case__link { overflow: hidden; isolation: isolate; border-radius: 4rem; }
+.case__link img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.case__link picture { display: block; height: 100%; }
+@media (hover: hover) {
+  .case__link:hover img { transform: scale(1.05); }
+}
+.case-bazhane .case__link { left: 8rem; top: 22rem; width: 57.1rem; height: 42.8rem; }
 .case-bazhane h3 { left: 10.62rem; top: 67.2rem; }
 .case-bazhane .btn { left: 46.2rem; top: 83.2rem; width: 19rem; height: 5.9rem; }
 .arrow { left: 37.4rem; top: 72.5rem; width: 7.9rem; height: auto; rotate: 96deg; animation: pulse 1s cubic-bezier(.44, 0, .56, 1) infinite alternate; }
@@ -233,7 +239,7 @@ hr { left: 4.8rem; top: 44.6rem; width: 134.4rem; border: 0; border-top: 1px sol
   .cases .canvas { height: 136.5rem; }
   .cases h2 { top: 4rem; font-size: 2.4rem; }
   .cases h3 { font-size: 1.6rem; }
-  .case-bazhane .case__img { left: 2.45rem; top: 8.5rem; width: 34rem; height: 45.7rem; }
+  .case-bazhane .case__link { left: 2.45rem; top: 8.5rem; width: 34rem; height: 45.7rem; }
   .case-bazhane h3 { left: 2.16rem; top: 55.8rem; }
   .arrow { left: 15.5rem; top: 58.9rem; width: 4.8rem; rotate: 81deg; }
   .case-bazhane .btn { left: 21.3rem; top: 63.25rem; width: 14.8rem; height: 4.9rem; }

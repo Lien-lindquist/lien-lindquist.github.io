@@ -12,9 +12,11 @@ burger.addEventListener('click', () => setMenu(!header.classList.contains('is-op
 document.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
-// Шапка: вниз уезжает вместе со страницей, при скролле вверх возвращается
+// Шапка: вниз уезжает вместе со страницей, возвращается, если прокрутить вверх на SHOW_AFTER
+const SHOW_AFTER = 60; // px
 let lastY = Math.max(0, window.scrollY);
 let hidden = 0;        // на сколько пикселей шапка убрана вверх
+let scrolledUp = 0;    // сколько прокручено вверх подряд
 let jumping = false;   // идёт переход по пункту меню
 let jumpTimer;
 
@@ -47,13 +49,20 @@ window.addEventListener('scroll', () => {
   if (jumping) { endJumpSoon(); return; }
   if (header.classList.contains('is-open')) return;
 
-  if (delta > 0) moveHeader(Math.min(hidden + moved, headerHeight()), false);
-  else if (delta < 0 && hidden) moveHeader(0, true);
+  if (delta > 0) {
+    scrolledUp = 0;
+    moveHeader(Math.min(hidden + moved, headerHeight()), false);
+  } else if (delta < 0 && hidden) {
+    scrolledUp -= delta;
+    // в самом верху страницы ждать не нужно
+    if (scrolledUp >= SHOW_AFTER || y < headerHeight()) moveHeader(0, true);
+  }
 }, { passive: true });
 
 // Во время перехода шапка скрыта, чтобы не закрывать заголовок секции
 document.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => {
   jumping = true;
+  scrolledUp = 0;
   moveHeader(headerHeight(), true);
   endJumpSoon();
 }));

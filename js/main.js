@@ -9,7 +9,6 @@ function setMenu(open) {
 }
 
 burger.addEventListener('click', () => setMenu(!header.classList.contains('is-open')));
-document.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
 // Шапка: вниз уезжает вместе со страницей, возвращается, если прокрутить вверх на SHOW_AFTER
@@ -59,12 +58,26 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 
-// Во время перехода шапка скрыта, чтобы не закрывать заголовок секции
-document.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => {
+// Переход по меню. Сначала мгновенно закрываем меню и ждём перерисовки, потом прокручиваем:
+// иначе высота страницы меняется на ходу и прокрутка промахивается мимо начала секции.
+// Шапка на это время скрыта, чтобы не закрывать заголовок.
+document.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return; // открыть в новой вкладке
+  e.preventDefault();
+
+  header.classList.add('no-transition');
+  setMenu(false);
   jumping = true;
   scrolledUp = 0;
-  moveHeader(headerHeight(), true);
-  endJumpSoon();
+  clearTimeout(jumpTimer);
+
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    header.classList.remove('no-transition');
+    moveHeader(headerHeight(), true);
+    document.querySelector(a.hash).scrollIntoView();
+    if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+    endJumpSoon();
+  }));
 }));
 
 // Переход клавишей Tab: шапка должна быть видна
